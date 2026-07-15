@@ -1,0 +1,708 @@
+---
+import { DEVOTIONAL_DATABASE } from '../data/verses';
+---
+
+<div class="glass-card max-w-4xl mx-auto overflow-hidden border border-church-cream-300">
+  <!-- Devotional Header -->
+  <div class="bg-church-navy-950 text-white px-6 py-8 sm:px-8 flex flex-col md:flex-row md:items-center md:justify-between border-b border-church-gold-500/20">
+    <div class="space-y-1">
+      <div class="flex items-center space-x-2">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-church-gold-500/20 text-church-gold-400 border border-church-gold-500/30 uppercase tracking-wider" id="devo-theme">
+          Theme
+        </span>
+        <span class="text-xs text-church-navy-300 font-medium" id="devo-day-index">
+          Day X of 366
+        </span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight" id="devo-title-date">
+        Daily Devotional
+      </h2>
+    </div>
+    <div class="mt-4 md:mt-0 flex items-center space-x-3">
+      <!-- Calendar selector -->
+      <label for="devo-datepicker" class="sr-only">Choose date</label>
+      <input 
+        type="date" 
+        id="devo-datepicker" 
+        class="bg-church-navy-900 border border-church-navy-800 text-white rounded-xl px-3 py-2 text-sm font-semibold focus-ring cursor-pointer"
+        aria-label="Select Date"
+      />
+      <button 
+        id="devo-share-btn"
+        class="inline-flex items-center justify-center p-2 rounded-xl bg-church-navy-900 hover:bg-church-navy-800 border border-church-navy-800 text-church-gold-400 hover:text-church-gold-500 transition-colors focus-ring"
+        title="Share Devotional"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 10.742l4.636-2.318M8.684 13.258l4.636 2.318m6-4.161a3 3 0 11-6 0 3 3 0 016 0zm-6-5a3 3 0 11-6 0 3 3 0 016 0zm6 10a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Progress Tabs -->
+  <div class="border-b border-church-cream-200 bg-white/50" role="tablist" aria-label="Devotional steps">
+    <div class="flex overflow-x-auto no-scrollbar scroll-smooth">
+      <button class="devo-tab active" role="tab" aria-selected="true" aria-controls="pane-scripture" id="tab-scripture">
+        <span class="text-xs font-semibold tracking-wider uppercase">1. Scripture</span>
+      </button>
+      <button class="devo-tab" role="tab" aria-selected="false" aria-controls="pane-reflection" id="tab-reflection">
+        <span class="text-xs font-semibold tracking-wider uppercase">2. Reflection</span>
+      </button>
+      <button class="devo-tab" role="tab" aria-selected="false" aria-controls="pane-prayer" id="tab-prayer">
+        <span class="text-xs font-semibold tracking-wider uppercase">3. Prayer</span>
+      </button>
+      <button class="devo-tab" role="tab" aria-selected="false" aria-controls="pane-journal" id="tab-journal">
+        <span class="text-xs font-semibold tracking-wider uppercase">4. Journal</span>
+      </button>
+      <button class="devo-tab" role="tab" aria-selected="false" aria-controls="pane-browse" id="tab-browse">
+        <span class="text-xs font-semibold tracking-wider uppercase">5. Browse</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Content Panes -->
+  <div class="p-6 sm:p-8 min-h-[350px] flex flex-col justify-between bg-white/40">
+    
+    <!-- Tab 1: Scripture -->
+    <div id="pane-scripture" class="devo-pane space-y-6 active" role="tabpanel" aria-labelledby="tab-scripture">
+      <div class="relative py-4 px-2">
+        <!-- Elegant double quotes -->
+        <span class="absolute top-0 left-0 text-7xl font-serif text-church-gold-500/10 leading-none select-none pointer-events-none">“</span>
+        <blockquote class="text-xl sm:text-2xl font-serif font-medium text-church-navy-950 italic pl-6 leading-relaxed" id="devo-verse-text">
+          Bible verse content goes here.
+        </blockquote>
+      </div>
+      <div class="flex items-center justify-between border-t border-church-cream-200 pt-4 pl-6">
+        <div class="text-church-navy-700 font-serif font-bold text-lg" id="devo-verse-ref">
+          Book Chapter:Verse
+        </div>
+        <div class="text-xs font-semibold tracking-wider uppercase text-church-navy-400 bg-church-cream-200 px-2.5 py-1 rounded-md" id="devo-verse-ver">
+          ESV
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Reflection -->
+    <div id="pane-reflection" class="devo-pane hidden space-y-6" role="tabpanel" aria-labelledby="tab-reflection">
+      <div class="prose max-w-none text-church-navy-800 text-base sm:text-lg leading-relaxed space-y-4">
+        <h3 class="text-lg font-serif font-bold text-church-navy-900 border-b border-church-cream-200 pb-2">Daily Devotional Reflection</h3>
+        <p id="devo-reflection-text">
+          Reflection details go here.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tab 3: Prayer -->
+    <div id="pane-prayer" class="devo-pane hidden space-y-8" role="tabpanel" aria-labelledby="tab-prayer">
+      <div class="space-y-4 text-center max-w-2xl mx-auto">
+        <h3 class="text-lg font-serif font-bold text-church-navy-900 border-b border-church-cream-200 pb-2 text-left">Guided Prayer & Breath</h3>
+        <p class="text-church-navy-700 italic text-base" id="devo-prayer-text">
+          Prayer guide text goes here.
+        </p>
+      </div>
+
+      <!-- Breathing/Meditation Guide -->
+      <div class="flex flex-col items-center justify-center space-y-4 py-4 bg-church-cream-50/50 rounded-2xl border border-church-cream-200 max-w-md mx-auto">
+        <div id="breathing-circle-container" class="relative h-28 w-28 flex items-center justify-center">
+          <!-- Animated Ring -->
+          <div id="breathing-circle" class="absolute h-16 w-16 bg-gradient-to-tr from-church-gold-400 to-amber-300 rounded-full opacity-60 shadow-glass-gold transition-all duration-[4000ms] ease-in-out"></div>
+          <!-- Internal Label -->
+          <span id="breathing-label" class="relative text-xs font-bold uppercase tracking-wider text-church-navy-950 select-none">Inhale</span>
+        </div>
+        <p class="text-xs text-church-navy-500 font-medium text-center px-6">
+          Follow the breathing circle. Breathe in as it expands, hold, and breathe out as it contracts to quiet your spirit.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tab 4: Journal -->
+    <div id="pane-journal" class="devo-pane hidden space-y-6" role="tabpanel" aria-labelledby="tab-journal">
+      <div class="space-y-2">
+        <h3 class="text-lg font-serif font-bold text-church-navy-900">Your Private Reflection Journal</h3>
+        <p class="text-xs text-church-navy-500">
+          This journal is saved locally on your device (in browser memory) and remains completely private.
+        </p>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <label for="devo-journal-input" class="sr-only">Write your thoughts</label>
+          <textarea 
+            id="devo-journal-input" 
+            rows="6" 
+            class="w-full bg-white border border-church-cream-300 rounded-2xl p-4 text-church-navy-950 placeholder-church-navy-400 text-sm focus:border-church-gold-500 focus:ring-1 focus:ring-church-gold-500 focus:outline-none shadow-inner"
+            placeholder="Write down what God is teaching you today, your prayers, or personal commitments..."
+          ></textarea>
+        </div>
+        
+        <div class="flex items-center justify-between">
+          <span id="journal-save-status" class="text-xs text-church-sage-800 font-medium flex items-center space-x-1.5 opacity-0 transition-opacity duration-300">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Auto-saved to device</span>
+          </span>
+          <button 
+            id="journal-clear-btn" 
+            class="text-xs font-semibold text-rose-600 hover:text-rose-800 transition-colors focus-ring rounded p-1"
+          >
+            Clear Entry
+          </button>
+        </div>
+      </div>
+
+      <!-- History of journal entries -->
+      <div class="border-t border-church-cream-200 pt-6">
+        <h4 class="text-sm font-serif font-bold text-church-navy-950 mb-3">Recent Entries</h4>
+        <div id="journal-history-list" class="space-y-3 max-h-40 overflow-y-auto pr-1">
+          <!-- Dynamically populated entries -->
+          <p class="text-xs text-church-navy-400 italic">No entries logged yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Browse -->
+    <div id="pane-browse" class="devo-pane hidden space-y-6" role="tabpanel" aria-labelledby="tab-browse">
+      <div class="space-y-1">
+        <h3 class="text-lg font-serif font-bold text-church-navy-900">Explore Past Devotionals</h3>
+        <p class="text-xs text-church-navy-500">Select any devotional topic or search to study from our library.</p>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="devo-search" class="sr-only">Search devotionals</label>
+          <input 
+            type="text" 
+            id="devo-search"
+            class="w-full bg-white border border-church-cream-300 rounded-xl px-3 py-2 text-xs focus:border-church-gold-500 focus:outline-none focus:ring-1 focus:ring-church-gold-500" 
+            placeholder="Search by keyword, verse reference..."
+          />
+        </div>
+        <div>
+          <label for="devo-theme-filter" class="sr-only">Filter by Theme</label>
+          <select 
+            id="devo-theme-filter" 
+            class="w-full bg-white border border-church-cream-300 rounded-xl px-3 py-2 text-xs focus:border-church-gold-500 focus:outline-none focus:ring-1 focus:ring-church-gold-500 cursor-pointer"
+          >
+            <option value="">All Themes</option>
+            <option value="Peace">Peace</option>
+            <option value="Hope">Hope</option>
+            <option value="Faith">Faith</option>
+            <option value="Grace">Grace</option>
+            <option value="Strength">Strength</option>
+            <option value="Guidance">Guidance</option>
+            <option value="Love">Love</option>
+            <option value="Surrender">Surrender</option>
+            <option value="Gratitude">Gratitude</option>
+            <option value="Forgiveness">Forgiveness</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid list -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-60 overflow-y-auto pr-1" id="browse-grid">
+        <!-- Populated via script -->
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="flex items-center justify-between border-t border-church-cream-200 pt-6 mt-8">
+      <button 
+        id="devo-prev-btn" 
+        class="inline-flex items-center justify-center px-4 py-2 border border-church-cream-300 rounded-xl text-sm font-semibold text-church-navy-700 bg-white hover:bg-church-cream-100 hover:text-church-navy-950 transition-colors focus-ring disabled:opacity-40 disabled:cursor-not-allowed"
+        disabled
+      >
+        <svg class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back
+      </button>
+
+      <span class="text-xs text-church-navy-500 font-bold" id="step-indicator">
+        Step 1 of 4
+      </span>
+
+      <button 
+        id="devo-next-btn" 
+        class="inline-flex items-center justify-center px-5 py-2 border border-transparent rounded-xl text-sm font-semibold text-white bg-church-navy-950 hover:bg-church-gold-600 transition-colors focus-ring"
+      >
+        Next Step
+        <svg class="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* Tabs customization */
+  .devo-tab {
+    @apply flex-1 min-w-[120px] text-center py-4 px-3 border-b-2 border-transparent text-church-navy-500 hover:text-church-navy-900 transition-colors outline-none focus-visible:bg-church-cream-100/50;
+  }
+  
+  .devo-tab.active {
+    @apply border-church-gold-500 text-church-navy-950 font-bold bg-white;
+  }
+
+  /* Pane toggle */
+  .devo-pane {
+    @apply transition-all duration-300 animate-fade-in;
+  }
+
+  /* Hide scrollbar utility */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+</style>
+
+<script>
+  import { DEVOTIONAL_DATABASE, getDayOfYear, getVerseForDay } from '../data/verses';
+  
+  // App state
+  let currentDayOfYear = getDayOfYear();
+  let currentVerse = getVerseForDay(currentDayOfYear);
+  let activeStep = 0; // 0: Scripture, 1: Reflection, 2: Prayer, 3: Journal, 4: Browse
+  const stepPanes = ['pane-scripture', 'pane-reflection', 'pane-prayer', 'pane-journal', 'pane-browse'];
+  const stepTabs = ['tab-scripture', 'tab-reflection', 'tab-prayer', 'tab-journal', 'tab-browse'];
+  
+  // Element references
+  const themeBadge = document.getElementById('devo-theme');
+  const dayIndexLabel = document.getElementById('devo-day-index');
+  const titleDateLabel = document.getElementById('devo-title-date');
+  const datepicker = document.getElementById('devo-datepicker') as HTMLInputElement;
+  const shareBtn = document.getElementById('devo-share-btn');
+  
+  const verseText = document.getElementById('devo-verse-text');
+  const verseRef = document.getElementById('devo-verse-ref');
+  const verseVer = document.getElementById('devo-verse-ver');
+  const reflectionText = document.getElementById('devo-reflection-text');
+  const prayerText = document.getElementById('devo-prayer-text');
+  
+  const prevBtn = document.getElementById('devo-prev-btn') as HTMLButtonElement;
+  const nextBtn = document.getElementById('devo-next-btn') as HTMLButtonElement;
+  const stepIndicator = document.getElementById('step-indicator');
+  
+  const journalInput = document.getElementById('devo-journal-input') as HTMLTextAreaElement;
+  const journalSaveStatus = document.getElementById('journal-save-status');
+  const journalClearBtn = document.getElementById('journal-clear-btn');
+  const journalHistoryList = document.getElementById('journal-history-list');
+  
+  const browseSearch = document.getElementById('devo-search') as HTMLInputElement;
+  const browseFilter = document.getElementById('devo-theme-filter') as HTMLSelectElement;
+  const browseGrid = document.getElementById('browse-grid');
+
+  // Breathing elements
+  const breathingCircle = document.getElementById('breathing-circle');
+  const breathingLabel = document.getElementById('breathing-label');
+  let breathingInterval: number | null = null;
+  
+  // Initialize
+  function init() {
+    // Set datepicker to current date
+    const today = new Date();
+    datepicker.value = formatDateToYYYYMMDD(today);
+    
+    // Load state
+    loadDevotional(currentDayOfYear);
+    setupBreathingExercise();
+    setupListeners();
+    setupJournalHistory();
+    setupBrowseGrid();
+  }
+
+  // Formatting date as YYYY-MM-DD
+  function formatDateToYYYYMMDD(date: Date): string {
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  // Load a devotional day
+  function loadDevotional(day: number) {
+    currentDayOfYear = day;
+    currentVerse = getVerseForDay(day);
+    
+    // Update Header labels
+    if (themeBadge) themeBadge.textContent = currentVerse.theme;
+    if (dayIndexLabel) dayIndexLabel.textContent = `Day ${day} of 366`;
+    
+    // Render content
+    if (verseText) verseText.textContent = currentVerse.verse;
+    if (verseRef) verseRef.textContent = currentVerse.reference;
+    if (verseVer) verseVer.textContent = currentVerse.version;
+    if (reflectionText) reflectionText.textContent = currentVerse.reflection;
+    if (prayerText) prayerText.textContent = currentVerse.prayer;
+    
+    // Load saved journal entry for this specific day
+    if (journalInput) {
+      const saved = localStorage.getItem(`churchsite_journal_day_${day}`);
+      journalInput.value = saved || '';
+    }
+  }
+
+  // Tab and Step navigation
+  function setStep(stepIndex: number) {
+    activeStep = stepIndex;
+    
+    // Update tabs UI
+    stepTabs.forEach((tabId, idx) => {
+      const el = document.getElementById(tabId);
+      if (el) {
+        if (idx === stepIndex) {
+          el.classList.add('active');
+          el.setAttribute('aria-selected', 'true');
+        } else {
+          el.classList.remove('active');
+          el.setAttribute('aria-selected', 'false');
+        }
+      }
+    });
+
+    // Update panes UI
+    stepPanes.forEach((paneId, idx) => {
+      const el = document.getElementById(paneId);
+      if (el) {
+        if (idx === stepIndex) {
+          el.classList.remove('hidden');
+          el.classList.add('active');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('active');
+        }
+      }
+    });
+
+    // Manage breathing execution
+    if (stepIndex === 2) {
+      startBreathing();
+    } else {
+      stopBreathing();
+    }
+
+    // Toggle navigation buttons
+    if (prevBtn) prevBtn.disabled = stepIndex === 0;
+    
+    // Next/Finish text toggle
+    if (nextBtn) {
+      if (stepIndex === 3) {
+        nextBtn.innerHTML = `Finish Session <svg class="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+      } else if (stepIndex === 4) {
+        nextBtn.innerHTML = `Restart Devo <svg class="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 6H16" /></svg>`;
+      } else {
+        nextBtn.innerHTML = `Next Step <svg class="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>`;
+      }
+    }
+
+    // Update index labels
+    if (stepIndicator) {
+      stepIndicator.textContent = `Step ${stepIndex + 1} of 5`;
+    }
+  }
+
+  // Setup Event Listeners
+  function setupListeners() {
+    // Nav Tabs clicks
+    stepTabs.forEach((tabId, idx) => {
+      const el = document.getElementById(tabId);
+      el?.addEventListener('click', () => setStep(idx));
+    });
+
+    // Back / Next Buttons
+    prevBtn?.addEventListener('click', () => {
+      if (activeStep > 0) setStep(activeStep - 1);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      if (activeStep < 3) {
+        setStep(activeStep + 1);
+      } else if (activeStep === 3) {
+        // Complete session, jump to browse tab
+        setStep(4);
+      } else if (activeStep === 4) {
+        // Restart back to scripture
+        setStep(0);
+      }
+    });
+
+    // Date Picker event
+    datepicker?.addEventListener('change', (e) => {
+      const selectedDate = new Date(datepicker.value);
+      if (!isNaN(selectedDate.getTime())) {
+        // Calculate day of year
+        const day = getDayOfYear(selectedDate);
+        loadDevotional(day);
+        
+        // Format beautiful title date
+        const options: Intl.DateTimeFormatOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        if (titleDateLabel) {
+          titleDateLabel.textContent = selectedDate.toLocaleDateString('en-US', options);
+        }
+      }
+    });
+
+    // Share Button click
+    shareBtn?.addEventListener('click', async () => {
+      const shareText = `"${currentVerse.verse}" - ${currentVerse.reference} (${currentVerse.version})\n\nRead today's Devotional reflection on Grace Community Church: ${window.location.origin}/devotional`;
+      
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `GCC Daily Devotional - ${currentVerse.reference}`,
+            text: shareText,
+            url: window.location.href,
+          });
+        } catch (err) {
+          copyToClipboard(shareText);
+        }
+      } else {
+        copyToClipboard(shareText);
+      }
+    });
+
+    // Journal auto-save
+    journalInput?.addEventListener('input', () => {
+      const text = journalInput.value;
+      localStorage.setItem(`churchsite_journal_day_${currentDayOfYear}`, text);
+      
+      // Update journal metadata log
+      if (text.trim()) {
+        const metadata = {
+          day: currentDayOfYear,
+          reference: currentVerse.reference,
+          snippet: text.substring(0, 50) + (text.length > 50 ? '...' : ''),
+          date: new Date().toLocaleDateString('en-IN')
+        };
+        localStorage.setItem(`churchsite_journal_meta_${currentDayOfYear}`, JSON.stringify(metadata));
+      } else {
+        localStorage.removeItem(`churchsite_journal_day_${currentDayOfYear}`);
+        localStorage.removeItem(`churchsite_journal_meta_${currentDayOfYear}`);
+      }
+
+      // Show auto-save badge
+      if (journalSaveStatus) {
+        journalSaveStatus.classList.remove('opacity-0');
+        journalSaveStatus.classList.add('opacity-100');
+        setTimeout(() => {
+          journalSaveStatus.classList.remove('opacity-100');
+          journalSaveStatus.classList.add('opacity-0');
+        }, 1500);
+      }
+
+      setupJournalHistory();
+    });
+
+    // Clear journal entry
+    journalClearBtn?.addEventListener('click', () => {
+      if (confirm('Are you sure you want to clear your journal note for today?')) {
+        if (journalInput) journalInput.value = '';
+        localStorage.removeItem(`churchsite_journal_day_${currentDayOfYear}`);
+        localStorage.removeItem(`churchsite_journal_meta_${currentDayOfYear}`);
+        setupJournalHistory();
+      }
+    });
+
+    // Search and Filter Browse Grid
+    browseSearch?.addEventListener('input', filterBrowse);
+    browseFilter?.addEventListener('change', filterBrowse);
+  }
+
+  // Copy share utility
+  function copyToClipboard(text: string) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert('Verse copied to clipboard!');
+    }).catch(err => {
+      console.error('Could not copy text: ', err);
+    });
+  }
+
+  // Breathing simulation loop
+  function setupBreathingExercise() {
+    // Check elements
+    if (!breathingCircle || !breathingLabel) return;
+  }
+
+  function startBreathing() {
+    if (!breathingCircle || !breathingLabel) return;
+    
+    let phase = 0; // 0: inhale (expand), 1: hold (keep), 2: exhale (shrink), 3: hold (keep)
+    
+    // Reset initial style
+    breathingCircle.style.transform = 'scale(1)';
+    breathingLabel.textContent = 'Inhale';
+
+    const breathCycle = () => {
+      phase = (phase + 1) % 4;
+      
+      if (phase === 0) {
+        breathingCircle.style.transform = 'scale(1.6)';
+        breathingCircle.style.backgroundColor = 'rgba(212, 163, 75, 0.8)';
+        breathingLabel.textContent = 'Inhale';
+      } else if (phase === 1) {
+        breathingLabel.textContent = 'Hold';
+      } else if (phase === 2) {
+        breathingCircle.style.transform = 'scale(1)';
+        breathingCircle.style.backgroundColor = 'rgba(212, 163, 75, 0.4)';
+        breathingLabel.textContent = 'Exhale';
+      } else {
+        breathingLabel.textContent = 'Rest';
+      }
+    };
+
+    // Initialize breathing scale cycle
+    breathingCircle.style.transform = 'scale(1.6)';
+    breathingCircle.style.backgroundColor = 'rgba(212, 163, 75, 0.8)';
+    
+    // Interval for every 4000ms (4 seconds matching transition-duration)
+    breathingInterval = window.setInterval(breathCycle, 4000);
+  }
+
+  function stopBreathing() {
+    if (breathingInterval) {
+      clearInterval(breathingInterval);
+      breathingInterval = null;
+    }
+    // Restore initial values
+    if (breathingCircle) {
+      breathingCircle.style.transform = 'scale(1)';
+      breathingCircle.style.backgroundColor = '';
+    }
+    if (breathingLabel) {
+      breathingLabel.textContent = 'Inhale';
+    }
+  }
+
+  // Populate list of journal notes saved
+  function setupJournalHistory() {
+    if (!journalHistoryList) return;
+    journalHistoryList.innerHTML = '';
+
+    const entries: any[] = [];
+    
+    // Fetch from localStorage
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('churchsite_journal_meta_')) {
+        try {
+          const item = JSON.parse(localStorage.getItem(key) || '');
+          entries.push(item);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+
+    if (entries.length === 0) {
+      journalHistoryList.innerHTML = '<p class="text-xs text-church-navy-400 italic">No notes logged yet.</p>';
+      return;
+    }
+
+    // Sort entries descending
+    entries.sort((a, b) => b.day - a.day);
+
+    entries.forEach(entry => {
+      const div = document.createElement('div');
+      div.className = 'bg-white p-3 rounded-xl border border-church-cream-200 text-xs shadow-sm hover:border-church-gold-400 cursor-pointer transition-colors';
+      div.innerHTML = `
+        <div class="flex justify-between font-semibold text-church-navy-950 mb-1">
+          <span>Day ${entry.day} (${entry.reference})</span>
+          <span class="text-church-navy-400 font-normal">${entry.date}</span>
+        </div>
+        <p class="text-church-navy-700 truncate">${entry.snippet}</p>
+      `;
+      div.addEventListener('click', () => {
+        // Load the day from history
+        loadDevotional(entry.day);
+        
+        // Align date picker if possible
+        const targetDate = new Date();
+        const diffDays = entry.day - getDayOfYear(targetDate);
+        targetDate.setDate(targetDate.getDate() + diffDays);
+        datepicker.value = formatDateToYYYYMMDD(targetDate);
+        
+        // Go back to scripture tab
+        setStep(0);
+      });
+      journalHistoryList.appendChild(div);
+    });
+  }
+
+  // Setup Browse library grid
+  function setupBrowseGrid() {
+    if (!browseGrid) return;
+    
+    renderBrowseGrid(DEVOTIONAL_DATABASE);
+  }
+
+  function renderBrowseGrid(list: any[]) {
+    if (!browseGrid) return;
+    browseGrid.innerHTML = '';
+
+    if (list.length === 0) {
+      browseGrid.innerHTML = '<p class="text-xs text-church-navy-400 italic py-4 col-span-2 text-center">No matching devotionals found.</p>';
+      return;
+    }
+
+    list.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'bg-white p-4 rounded-xl border border-church-cream-200 text-left hover:border-church-gold-400 cursor-pointer transition-all hover:shadow-sm';
+      div.innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-church-cream-200 text-church-navy-700 border border-church-cream-300 uppercase tracking-wider">${item.theme}</span>
+          <span class="text-[10px] text-church-navy-400 font-medium">Day ${item.id}</span>
+        </div>
+        <h4 class="font-serif font-bold text-sm text-church-navy-950 truncate mb-1">${item.reference}</h4>
+        <p class="text-xs text-church-navy-600 line-clamp-2">${item.verse}</p>
+      `;
+      
+      div.addEventListener('click', () => {
+        // Load the selected devotional
+        loadDevotional(item.id);
+        
+        // Align picker
+        const targetDate = new Date();
+        const diffDays = item.id - getDayOfYear(targetDate);
+        targetDate.setDate(targetDate.getDate() + diffDays);
+        datepicker.value = formatDateToYYYYMMDD(targetDate);
+
+        // Jump to start
+        setStep(0);
+      });
+
+      browseGrid.appendChild(div);
+    });
+  }
+
+  // Filter devotionals based on inputs
+  function filterBrowse() {
+    const query = browseSearch?.value.toLowerCase().trim() || '';
+    const theme = browseFilter?.value || '';
+
+    const filtered = DEVOTIONAL_DATABASE.filter(devo => {
+      const matchesTheme = theme === '' || devo.theme === theme;
+      const matchesSearch = query === '' || 
+        devo.verse.toLowerCase().includes(query) || 
+        devo.reference.toLowerCase().includes(query) || 
+        devo.reflection.toLowerCase().includes(query) || 
+        devo.theme.toLowerCase().includes(query);
+      
+      return matchesTheme && matchesSearch;
+    });
+
+    renderBrowseGrid(filtered);
+  }
+
+  // Run on page load
+  document.addEventListener('DOMContentLoaded', init);
+  // Also run instantly if DOM is already parsed (useful for Astro SPA/Transitions)
+  if (document.readyState === 'interactive' || document.readyState === 'complete') {
+    init();
+  }
+</script>

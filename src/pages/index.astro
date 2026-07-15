@@ -1,0 +1,204 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BibleVerseCard from '../components/BibleVerseCard.astro';
+import EventCard from '../components/EventCard.astro';
+
+// Structured home page details
+const features = [
+  {
+    title: "Warm Fellowship",
+    description: "Experience a welcoming family focused on Christ's grace and genuine community relationships.",
+    icon: "users"
+  },
+  {
+    title: "Biblical Teaching",
+    description: "Deep, scripture-grounded messages that speak to modern life and build true disciples.",
+    icon: "book-open"
+  },
+  {
+    title: "Outreach & Service",
+    description: "Demonstrating the love of Christ by supporting families and local charity needs in India.",
+    icon: "heart"
+  }
+];
+
+const upcomingEvents = [
+  {
+    title: "Midweek Community Prayer Meeting",
+    date: "July 22, 2026",
+    time: "7:00 PM - 8:30 PM",
+    location: "Main Sanctuary & Online",
+    description: "Join us as we lift up our families, nation, and global needs in a warm evening of worship and intercession.",
+    category: "Prayer" as const
+  },
+  {
+    title: "Annual Youth Fellowship Retreat",
+    date: "August 15, 2026",
+    time: "9:00 AM - 5:00 PM",
+    location: "Olive Grove Conference Hall",
+    description: "A full-day program for teens and young adults featuring dynamic guest speakers, acoustic worship, and games.",
+    category: "Youth" as const
+  }
+];
+---
+
+<Layout title="Home - Grace Community Church">
+  
+  <!-- Hero Section -->
+  <section class="relative bg-church-navy-950 text-white py-20 sm:py-32 overflow-hidden border-b border-church-gold-500/20" aria-labelledby="hero-title">
+    <!-- Serene ambient gold blobs -->
+    <div class="absolute right-0 top-0 w-[500px] h-[500px] bg-church-gold-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute left-0 bottom-0 w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 space-y-6 text-left">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-church-gold-500/20 text-church-gold-400 border border-church-gold-500/30 uppercase tracking-widest animate-fade-in">
+            A Place of Grace, Truth, and Community
+          </span>
+          <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-tight animate-fade-in-up">
+            Rooted in Scripture,<br />
+            <span class="text-church-gold-400 italic">Growing in Grace</span>
+          </h1>
+          <p class="text-lg text-church-navy-200 max-w-2xl leading-relaxed animate-fade-in">
+            We are a vibrant, Bible-believing church community based in Bengaluru, India. We invite you to join us in discovering the life-changing love of Jesus.
+          </p>
+          <div class="pt-4 flex flex-wrap gap-4 items-center">
+            <a href="/about" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-semibold rounded-full text-church-navy-950 bg-church-gold-500 hover:bg-church-gold-600 hover:text-white transition-all shadow shadow-church-gold-500/10 focus-ring">
+              Plan Your Visit
+            </a>
+            <a href="/devotional" class="inline-flex items-center justify-center px-6 py-3 border border-church-navy-700 text-base font-semibold rounded-full text-white bg-church-navy-900/60 hover:bg-church-navy-900 hover:border-white transition-all focus-ring">
+              Read Daily Verse
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Daily Verse Card (Hero column) -->
+        <div class="lg:col-span-5 w-full">
+          <BibleVerseCard />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome / Core Values Section -->
+  <section class="py-16 sm:py-24 bg-white/40" aria-labelledby="values-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+        <h2 id="values-title" class="text-3xl sm:text-4xl font-serif font-bold text-church-navy-950">
+          What Guides Our Fellowship
+        </h2>
+        <div class="h-1 w-20 bg-church-gold-500 mx-auto rounded-full"></div>
+        <p class="text-church-navy-600 text-base sm:text-lg">
+          At Grace Community Church, our focus is centered on living out the teachings of Jesus through humble devotion, community support, and gospel outreach.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {features.map(f => (
+          <div class="glass-card p-8 border border-church-cream-300 flex flex-col items-center text-center space-y-4 hover:shadow-glass hover:-translate-y-1 transition-all duration-300">
+            <div class="h-12 w-12 rounded-full bg-church-gold-50 flex items-center justify-center text-church-gold-600 border border-church-gold-100">
+              {f.icon === 'users' && (
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              )}
+              {f.icon === 'book-open' && (
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              )}
+              {f.icon === 'heart' && (
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              )}
+            </div>
+            <h3 class="font-serif font-bold text-lg text-church-navy-950">{f.title}</h3>
+            <p class="text-sm text-church-navy-600 leading-relaxed">{f.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timings Info Callout -->
+  <section class="bg-church-navy-900 py-16 text-white border-t border-b border-church-gold-500/20" aria-label="Worship timings info">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="text-3xl font-serif font-bold tracking-tight">Join Us This Sunday</h2>
+          <p class="text-church-navy-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+            We hold regular, multi-lingual Sunday services to welcome families from all walks of life. Our kids ministry runs concurrently so children can learn and grow in a fun, safe environment.
+          </p>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-church-navy-950 p-6 rounded-2xl border border-church-navy-800">
+            <span class="text-xs text-church-gold-400 font-semibold tracking-wider uppercase">English Service</span>
+            <p class="text-2xl font-serif font-bold text-white mt-1">9:00 AM</p>
+            <p class="text-xs text-church-navy-400 mt-2">Holy Communion on first Sundays</p>
+          </div>
+          <div class="bg-church-navy-950 p-6 rounded-2xl border border-church-navy-800">
+            <span class="text-xs text-church-gold-400 font-semibold tracking-wider uppercase">Hindi Service</span>
+            <p class="text-2xl font-serif font-bold text-white mt-1">11:00 AM</p>
+            <p class="text-xs text-church-navy-400 mt-2">Sanctuary - Ground floor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devotional Promo -->
+  <section class="py-16 sm:py-24 bg-church-cream-50/50" aria-labelledby="promo-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card max-w-4xl mx-auto p-8 sm:p-12 border border-church-cream-300 relative overflow-hidden flex flex-col md:flex-row items-center gap-8">
+        <div class="space-y-4 flex-grow md:max-w-lg">
+          <span class="text-xs font-semibold tracking-widest text-church-gold-600 uppercase">Spiritual Growth</span>
+          <h2 id="promo-title" class="text-2xl sm:text-3xl font-serif font-bold text-church-navy-950 leading-tight">
+            Nourish Your Soul with Our Interactive Devotional
+          </h2>
+          <p class="text-sm text-church-navy-600 leading-relaxed">
+            Take a few minutes each day to step aside from life's busyness. Read daily scriptures, contemplate curated reflections, practice guided prayer, and jot down personal insights in your private browser journal.
+          </p>
+          <a href="/devotional" class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold text-white bg-church-navy-950 hover:bg-church-gold-600 transition-colors shadow focus-ring">
+            Start Today's Session
+            <svg class="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+        <div class="shrink-0 w-full md:w-64 h-48 bg-gradient-to-tr from-church-gold-400 to-amber-200 rounded-2xl flex items-center justify-center shadow-glass-gold">
+          <svg class="h-20 w-20 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events Section -->
+  <section class="py-16 sm:py-24" aria-labelledby="events-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12">
+        <div class="space-y-3">
+          <h2 id="events-title" class="text-3xl font-serif font-bold text-church-navy-950">Upcoming Events</h2>
+          <p class="text-sm text-church-navy-500">Fellowship meetings, conferences, and community projects.</p>
+        </div>
+        <a href="/events" class="text-sm font-semibold text-church-gold-600 hover:text-church-gold-700 transition-colors mt-3 sm:mt-0 flex items-center">
+          View Full Calendar
+          <svg class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {upcomingEvents.map(e => (
+          <EventCard {...e} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>

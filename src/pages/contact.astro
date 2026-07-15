@@ -1,0 +1,207 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact Us - Grace Community Church" description="Find physical location, Google Map direction, contact numbers, email addresses, and contact form for Grace Community Church in Bengaluru.">
+  
+  <!-- Page Header -->
+  <section class="bg-church-navy-950 text-white py-16 sm:py-20 text-center relative overflow-hidden border-b border-church-gold-500/20" aria-labelledby="contact-header">
+    <div class="absolute right-0 top-0 w-80 h-80 bg-church-gold-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 relative z-10 space-y-4">
+      <span class="text-[10px] tracking-[0.3em] font-semibold text-church-gold-400 uppercase">Connect With Us</span>
+      <h1 id="contact-header" class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight">Contact & Location</h1>
+      <p class="text-church-navy-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        Have questions about our services, home cells, or want to speak with a pastor? We are here to help.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Grid Address & Form -->
+  <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Contact Information">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Contact Cards -->
+      <div class="lg:col-span-5 space-y-8">
+        
+        <div class="space-y-4">
+          <h2 class="text-2xl font-serif font-bold text-church-navy-950">Reach Out Directly</h2>
+          <div class="h-1 w-12 bg-church-gold-500 rounded-full"></div>
+          <p class="text-sm text-church-navy-600 leading-relaxed">
+            Our administrative office is open Tuesday through Friday, from 9:30 AM to 5:00 PM. Feel free to call or write.
+          </p>
+        </div>
+
+        <!-- Address details card -->
+        <div class="bg-white p-6 rounded-2xl border border-church-cream-300 shadow-sm space-y-5 text-sm">
+          <div class="flex items-start space-x-3">
+            <svg class="h-6 w-6 text-church-gold-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <div>
+              <h3 class="font-serif font-bold text-church-navy-950">Church Location</h3>
+              <p class="text-church-navy-600 mt-1">
+                12, Olive Grove Garden,<br />
+                St. Mark's Road Area,<br />
+                Bengaluru, Karnataka, 560001, India
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-3 border-t border-church-cream-100 pt-4">
+            <svg class="h-6 w-6 text-church-gold-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <div>
+              <h3 class="font-serif font-bold text-church-navy-950">Telephone</h3>
+              <p class="text-church-navy-600 mt-1">
+                Office: <a href="tel:+919876543210" class="hover:underline text-church-gold-700 font-semibold">+91 98765 43210</a><br />
+                Pastoral Care: <a href="tel:+919876543211" class="hover:underline text-church-gold-700 font-semibold">+91 98765 43211</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-3 border-t border-church-cream-100 pt-4">
+            <svg class="h-6 w-6 text-church-gold-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <div>
+              <h3 class="font-serif font-bold text-church-navy-950">Emails</h3>
+              <p class="text-church-navy-600 mt-1">
+                General Queries: <a href="mailto:office@gracecommunity.in" class="hover:underline text-church-gold-700 font-semibold">office@gracecommunity.in</a><br />
+                Pastoral Care: <a href="mailto:pastor@gracecommunity.in" class="hover:underline text-church-gold-700 font-semibold">pastor@gracecommunity.in</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Contact Form -->
+      <div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-church-cream-300 shadow-glass space-y-6">
+        <h2 class="text-2xl font-serif font-bold text-church-navy-950">Send Us a Message</h2>
+        
+        <form id="contact-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-bold uppercase text-church-navy-500 mb-1">Full Name *</label>
+              <input 
+                type="text" 
+                id="contact-name" 
+                required
+                class="w-full bg-church-cream-50 border border-church-cream-300 rounded-xl px-4 py-3 text-sm focus:border-church-gold-500 focus:outline-none focus:ring-1 focus:ring-church-gold-500"
+                placeholder="Aarav Sharma"
+              />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-bold uppercase text-church-navy-500 mb-1">Email Address *</label>
+              <input 
+                type="email" 
+                id="contact-email" 
+                required
+                class="w-full bg-church-cream-50 border border-church-cream-300 rounded-xl px-4 py-3 text-sm focus:border-church-gold-500 focus:outline-none focus:ring-1 focus:ring-church-gold-500"
+                placeholder="aarav@gmail.com"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-phone" class="block text-xs font-bold uppercase text-church-navy-500 mb-1">Phone Number</label>
+              <input 
+                type="tel" 
+                id="contact-phone" 
+                class="w-full bg-church-cream-50 border border-church-cream-300 rounded-xl px-4 py-3 text-sm focus:border-church-gold-500 focus:outline-none focus:ring-1 focus:ring-church-gold-500"
+                placeholder="+91 98765 43210"
+              />
+            </div>
+            <div>
+              <label for="contact-subject" class="block text-xs font-bold uppercase text-church-navy-500 mb-1">Subject *</label>
+              <select 
+                id="contact-subject" 
+                required
+                class="w-full bg-church-cream-50 border border-church-cream-300 rounded-xl px-4 py-3 text-sm focus:border-church-gold-500 focus:outline-none focus:ring-1 focus:ring-church-gold-500 cursor-pointer"
+              >
+                <option value="">Select an option</option>
+                <option value="General Query">General Query</option>
+                <option value="Pastoral Guidance">Request Pastoral Meeting</option>
+                <option value="Prayer Request">Prayer Request</option>
+                <option value="Volunteering">Serve / Volunteer</option>
+                <option value="Home Cell">Find a Home Cell Group</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block text-xs font-bold uppercase text-church-navy-500 mb-1">Message *</label>
+            <textarea 
+              id="contact-message" 
+              rows="5" 
+              required
+              class="w-full bg-church-cream-50 border border-church-cream-300 rounded-xl p-4 text-sm focus:border-church-gold-500 focus:outline-none focus:ring-1 focus:ring-church-gold-500"
+              placeholder="How can we serve or pray for you today?..."
+            ></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button 
+              type="submit" 
+              class="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-semibold rounded-xl text-white bg-church-navy-950 hover:bg-church-gold-600 transition-colors shadow focus-ring cursor-pointer"
+            >
+              Send Message
+              <svg class="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </button>
+          </div>
+        </form>
+        
+        <div id="form-success-alert" class="hidden bg-church-sage-50 border border-church-sage-800/20 text-church-sage-800 p-4 rounded-xl text-sm flex items-center space-x-2">
+          <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Thank you. Your message has been sent. Our team will get back to you shortly.</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Google Maps Embed Place -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20" aria-label="Interactive Map Location">
+    <div class="glass-card overflow-hidden border border-church-cream-300 h-96 w-full shadow-glass relative">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.925566270513!2d77.6012674!3d12.976594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae16790b8fbc4d%3A0x3568c2edee3e30f!2sSt%20Mark&#39;s%20Rd%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1689432109876!5m2!1sen!2sin" 
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Google Map location of Grace Community Church"
+      ></iframe>
+    </div>
+  </section>
+
+</Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const successAlert = document.getElementById('form-success-alert');
+
+  if (form && successAlert) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Simulate form submission
+      successAlert.classList.remove('hidden');
+      form.reset();
+      
+      // Hide alert after 5 seconds
+      setTimeout(() => {
+        successAlert.classList.add('hidden');
+      }, 5000);
+    });
+  }
+</script>

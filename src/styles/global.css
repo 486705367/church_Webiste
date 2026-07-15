@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-church-cream-100 text-church-navy-900 font-sans antialiased selection:bg-church-gold-200 selection:text-church-navy-950 scroll-smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-church-navy-950 tracking-tight;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphic Card */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-glass rounded-2xl transition-all duration-300;
+  }
+
+  .glass-card-dark {
+    @apply bg-church-navy-900/80 backdrop-blur-lg border border-church-navy-800/40 shadow-glass rounded-2xl transition-all duration-300;
+  }
+
+  /* Focus ring utility for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-church-gold-500 focus-visible:ring-offset-2;
+  }
+  
+  /* Link hover styling */
+  .nav-link {
+    @apply relative py-2 text-church-navy-600 hover:text-church-navy-950 transition-colors font-medium text-sm;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[2px] bg-church-gold-500 scale-x-0 origin-left transition-transform duration-300 ease-out;
+  }
+
+  .nav-link:hover::after, .nav-link.active::after {
+    @apply scale-x-100;
+  }
+}
+
+/* Custom transitions and interactive states */
+.transition-reverent {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom scrollbar for premium look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-church-cream-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-church-navy-300 rounded-full hover:bg-church-gold-300 transition-colors;
+}

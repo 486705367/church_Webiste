@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MinistryCard from '../components/MinistryCard.astro';
+
+const ministries = [
+  {
+    title: "Youth & Young Adults",
+    description: "A community for high schoolers, college students, and young professionals. We meet weekly for casual fellowship, dynamic Bible discussions, and annual retreats to anchor our faith in today's culture.",
+    schedule: "Saturdays at 5:30 PM",
+    iconName: "users" as const,
+    contact: "Samuel Kumar (youth@gracecommunity.in)"
+  },
+  {
+    title: "Grace Kids (Sunday School)",
+    description: "Providing a warm, safe, and engaging environment for children (ages 3 to 12) to learn Bible stories, play games, sing songs, and build early foundations of Christian faith.",
+    schedule: "Sundays at 9:30 AM (During main service)",
+    iconName: "baby" as const,
+    contact: "Dr. Evelyn Joseph (kids@gracecommunity.in)"
+  },
+  {
+    title: "Men's & Women's Fellowships",
+    description: "Gender-focused small groups that meet for mutual encouragement, parenting advice, career discussions, and book studies designed to build deep accountability and prayer support.",
+    schedule: "Alternate Tuesdays at 7:00 PM",
+    iconName: "book-open" as const,
+    contact: "Office (admin@gracecommunity.in)"
+  },
+  {
+    title: "Outreach & Social Action",
+    description: "Showing the love of Christ in practical ways. We support local orphanages, run community food drives, distribute school supplies to underfunded families, and assist with medical camps.",
+    schedule: "Last Saturday of every month",
+    iconName: "heart" as const,
+    contact: "Diaconal Board (mercy@gracecommunity.in)"
+  },
+  {
+    title: "Regional Language Fellowships",
+    description: "To serve India's diverse linguistic community in Bengaluru, we support active mid-week fellowship groups in Hindi, Kannada, Tamil, and Telugu, focusing on prayer and local language scripture reading.",
+    schedule: "Various evening timings (Check calendar)",
+    iconName: "globe" as const,
+    contact: "Pastor Samuel (samuel@gracecommunity.in)"
+  }
+];
+---
+
+<Layout title="Ministries - Grace Community Church" description="Discover our active ministries: Grace Kids Sunday School, Youth Fellowship, Men & Women Bible studies, local language fellowships, and community outreach.">
+  
+  <!-- Page Header -->
+  <section class="bg-church-navy-950 text-white py-16 sm:py-20 text-center relative overflow-hidden border-b border-church-gold-500/20" aria-labelledby="ministries-header">
+    <div class="absolute left-0 top-0 w-80 h-80 bg-church-gold-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 relative z-10 space-y-4">
+      <h1 id="ministries-header" class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight">Our Ministries</h1>
+      <p class="text-church-navy-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        We have ministries tailored to help children, youth, families, and regional groups find connection and grow in faith.
+      </p>
+    </div>
+  </section>
+
+  <!-- Ministries Grid -->
+  <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Ministries Directory">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {ministries.map(m => (
+        <MinistryCard {...m} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Involvement Banner -->
+  <section class="bg-church-cream-50/50 py-16 border-t border-b border-church-cream-200" aria-labelledby="get-involved-title">
+    <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+      <h2 id="get-involved-title" class="text-2xl sm:text-3xl font-serif font-bold text-church-navy-950">Get Involved & Serve</h2>
+      <p class="text-sm sm:text-base text-church-navy-600 leading-relaxed max-w-2xl mx-auto">
+        A healthy church is one where everyone contributes their gifts. Whether you have a heart for teaching kids, leading worship, running media/sound systems, or setting up chairs, there is a place for you to serve.
+      </p>
+      <a href="/contact" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-semibold rounded-full text-white bg-church-navy-950 hover:bg-church-gold-600 transition-colors focus-ring">
+        Contact Ministry Leaders
+        <svg class="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+</Layout>

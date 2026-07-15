@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DevotionalWorkspace from '../components/DevotionalWorkspace.astro';
+---
+
+<Layout 
+  title="Interactive Daily Devotional" 
+  description="Take a few moments for quiet prayer, scripture study, and personal reflection. Write in your private journal saved securely on your device."
+>
+  
+  <!-- Page Header -->
+  <section class="bg-church-navy-950 text-white py-12 sm:py-16 text-center relative overflow-hidden border-b border-church-gold-500/20" aria-labelledby="devo-header">
+    <div class="absolute right-0 bottom-0 w-80 h-80 bg-church-gold-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 relative z-10 space-y-3">
+      <span class="text-[10px] tracking-[0.3em] font-semibold text-church-gold-400 uppercase">Interactive Discipleship</span>
+      <h1 id="devo-header" class="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight">The Quiet Hour</h1>
+      <p class="text-church-navy-300 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
+        Breathe, read, contemplate, and write. A peaceful, private workspace to draw close to God in the midst of your day.
+      </p>
+    </div>
+  </section>
+
+  <!-- Devotional Container -->
+  <section class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Devotional Dashboard">
+    <DevotionalWorkspace />
+  </section>
+
+  <!-- Help & Privacy Note -->
+  <section class="bg-church-cream-50/50 py-10 border-t border-church-cream-200" aria-label="Devotional instructions and guidelines">
+    <div class="max-w-3xl mx-auto px-4 text-center space-y-4">
+      <h2 class="text-sm font-serif font-bold text-church-navy-950 uppercase tracking-wider">A Note on Your Privacy</h2>
+      <p class="text-xs text-church-navy-500 leading-relaxed max-w-2xl mx-auto">
+        Your journal reflections are strictly stored in your local web browser's storage (`localStorage`). No text, prayer, or notes are ever sent to our servers or stored on the cloud. Clearing your browser cache or selecting the 'Clear Entry' button inside the journal tab will delete them permanently.
+      </p>
+    </div>
+  </section>
+
+</Layout>

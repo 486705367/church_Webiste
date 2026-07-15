@@ -1,0 +1,53 @@
+---
+import { getDayOfYear, getVerseForDay } from '../data/verses';
+
+const dayOfYear = getDayOfYear();
+const verse = getVerseForDay(dayOfYear);
+---
+
+<div class="glass-card overflow-hidden border border-white/50 shadow-glass relative group transition-all duration-500 hover:shadow-glass-gold hover:-translate-y-1">
+  <!-- Glowing gold background element -->
+  <div class="absolute -right-20 -top-20 w-60 h-60 bg-church-gold-300/10 rounded-full blur-3xl group-hover:bg-church-gold-300/20 transition-all duration-700"></div>
+  <div class="absolute -left-20 -bottom-20 w-60 h-60 bg-church-navy-300/10 rounded-full blur-3xl group-hover:bg-church-navy-300/20 transition-all duration-700"></div>
+
+  <div class="p-8 sm:p-10 flex flex-col justify-between h-full relative z-10 space-y-8">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-widest text-church-gold-600 bg-church-gold-100/60 border border-church-gold-200/50 px-3 py-1 rounded-full">
+          Verse of the Day
+        </span>
+        <span class="text-xs font-bold text-church-navy-400">
+          Day {verse.id} of 366
+        </span>
+      </div>
+
+      <!-- Verse text with playfair font -->
+      <blockquote class="text-xl sm:text-2xl font-serif font-medium text-church-navy-950 italic leading-relaxed pt-2">
+        “{verse.verse}”
+      </blockquote>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-church-cream-200 pt-6">
+      <div>
+        <cite class="not-italic font-serif font-bold text-base sm:text-lg text-church-navy-900">
+          {verse.reference}
+        </cite>
+        <span class="text-xs font-semibold text-church-navy-400 ml-2">
+          {verse.version}
+        </span>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <a 
+          href="/devotional" 
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-bold text-white bg-church-navy-950 hover:bg-church-gold-600 transition-colors shadow-sm focus-ring"
+        >
+          Begin Devotional
+          <svg class="h-3.5 w-3.5 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
