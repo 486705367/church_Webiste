@@ -1,0 +1,1 @@
+import"./hoisted.v7qBA2QW.js";const e=document.getElementById("contact-form"),t=document.getElementById("form-success-alert");e&&t&&e.addEventListener("submit",s=>{s.preventDefault(),t.classList.remove("hidden"),e.reset(),setTimeout(()=>{t.classList.add("hidden")},5e3)});
